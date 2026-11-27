@@ -1,4 +1,14 @@
 <Solution>
+  <Folder Name="/Soketi/">
+    <Project Path="Soketi/Klijent/Klijent.csproj" />
+    <Project Path="Soketi/Server/Server.csproj" />
+    <Project Path="Soketi/Zajednicki/Zajednicki.csproj" />
+  </Folder>
+  <Folder Name="/Soketi/Kalkulator/">
+    <Project Path="Soketi/Kalkulator.Klijent/Kalkulator.Klijent.csproj" />
+    <Project Path="Soketi/Kalkulator.Server/Kalkulator.Server.csproj" />
+    <Project Path="Soketi/Kalkulator.Zajednicki/Kalkulator.Zajednicki.csproj" />
+  </Folder>
   <Project Path="ConsoleApp/ConsoleApp.csproj" />
   <Project Path="DbBroker/DbBroker.csproj" Id="6df314ae-9eb0-4340-b8ea-c1848617e18a" />
   <Project Path="Domain/Domain.csproj" />
