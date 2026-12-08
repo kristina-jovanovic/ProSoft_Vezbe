@@ -1,5 +1,5 @@
 ﻿using DbBroker;
-using Domain;
+using Klijent;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -7,6 +7,8 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using Zajednicki.Domen;
+using Zajednicki.Komunikacija;
 
 namespace WinFormsApp
 {
@@ -24,7 +26,9 @@ namespace WinFormsApp
         {
             InitializeComponent();
             //Broker.OtvoriKonekciju();
-            noveOsobe = new BindingList<Osoba>(Kontroler.Instance.VratiSveOsobe());
+            Odgovor odgovor = Komunikacija.Instance.VratiSveOsobe();
+            List<Osoba> osobe = (List<Osoba>)odgovor.Objekat;
+            noveOsobe = new BindingList<Osoba>(osobe);
             dgvOsobe.DataSource = noveOsobe;
 
             dgvOsobe.Columns["Id"].Visible = false;
@@ -38,7 +42,9 @@ namespace WinFormsApp
             DataGridViewComboBoxColumn gradCol = new DataGridViewComboBoxColumn();
             gradCol.DataPropertyName = "Grad"; //property Osobe
 
-            gradCol.DataSource = Kontroler.Instance.VratiSveGradove(); 
+            Odgovor o = Komunikacija.Instance.VratiSveGradove();
+            List<Grad> gradovi = (List<Grad>)o.Objekat;
+            gradCol.DataSource = gradovi;
             //Broker.ZatvoriKonekciju();
             gradCol.DisplayMember = "Naziv"; //prop Grada koji ce biti prikazan u cmb
             gradCol.ValueMember = "Self"; //prop Grada koji ce cmb vratiti
@@ -68,7 +74,7 @@ namespace WinFormsApp
 
         private void btnObrisi_Click(object sender, EventArgs e)
         {
-            if(dgvOsobe.SelectedRows.Count > 0)
+            if (dgvOsobe.SelectedRows.Count > 0)
             {
                 Osoba o = (Osoba)dgvOsobe.SelectedRows[0].DataBoundItem;
                 MessageBox.Show(o.ToString());

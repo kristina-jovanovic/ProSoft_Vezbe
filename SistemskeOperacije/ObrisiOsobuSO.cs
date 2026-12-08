@@ -1,4 +1,4 @@
-﻿using Domain;
+﻿using Zajednicki.Domen;
 
 namespace SistemskeOperacije
 {

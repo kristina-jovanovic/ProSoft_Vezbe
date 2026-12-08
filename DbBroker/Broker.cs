@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics;
-using Domain;
 using Konfiguracija;
 using Microsoft.Data.SqlClient;
+using Zajednicki.Domen;
 
 namespace DbBroker
 {
@@ -46,7 +46,7 @@ namespace DbBroker
         {
             List<Osoba> osobe = new List<Osoba>();
             string upit = "SELECT o.Id, o.ImeIPrezime, o.DatumRodjenja, o.Pol, g.Ptt, g.Naziv FROM Osoba o JOIN Grad g ON o.Grad = g.Ptt";
-            using (SqlCommand cmd = new SqlCommand(upit, konekcija,transakcija))
+            using (SqlCommand cmd = new SqlCommand(upit, konekcija, transakcija))
             {
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {

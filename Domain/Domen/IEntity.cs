@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Microsoft.Data.SqlClient;
 
-namespace Domain
+namespace Zajednicki.Domen
 {
     public interface IEntity
     {

@@ -1,4 +1,4 @@
-﻿namespace Domain
+﻿namespace Zajednicki.Domen
 {
     public enum Pol
     {

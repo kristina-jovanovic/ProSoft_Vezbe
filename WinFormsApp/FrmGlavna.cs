@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using Klijent;
 
 namespace WinFormsApp
 {
@@ -13,6 +14,7 @@ namespace WinFormsApp
         public FrmGlavna()
         {
             InitializeComponent();
+            Komunikacija.Instance.PoveziSe();
         }
 
         private void kreirajOsobuToolStripMenuItem_Click(object sender, EventArgs e)

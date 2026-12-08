@@ -1,5 +1,5 @@
 ﻿using DbBroker;
-using Domain;
+using Klijent;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -7,6 +7,8 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using Zajednicki.Domen;
+using Zajednicki.Komunikacija;
 
 namespace WinFormsApp
 {
@@ -29,7 +31,9 @@ namespace WinFormsApp
             DataGridViewComboBoxColumn gradCol = new DataGridViewComboBoxColumn();
             gradCol.DataPropertyName = "Grad"; //property Osobe
             //Broker.OtvoriKonekciju();
-            gradCol.DataSource = Kontroler.Instance.VratiSveGradove();
+            Odgovor o = Komunikacija.Instance.VratiSveGradove();
+            List<Grad> gradovi = (List<Grad>)o.Objekat;
+            gradCol.DataSource = gradovi;
             //Broker.ZatvoriKonekciju();
             gradCol.DisplayMember = "Naziv"; //prop Grada koji ce biti prikazan u cmb
             gradCol.ValueMember = "Self"; //prop Grada koji ce cmb vratiti
@@ -63,7 +67,7 @@ namespace WinFormsApp
 
         private void btnSacuvaj_Click(object sender, EventArgs e)
         {
-            Kontroler.Instance.UbaciViseOsoba(noveOsobe.ToList());
+            Komunikacija.Instance.UbaciViseOsoba(noveOsobe.ToList());
         }
     }
 }

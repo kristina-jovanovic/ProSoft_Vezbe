@@ -1,6 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 
-namespace Domain
+namespace Zajednicki.Domen
 {
     public class Grad : IEntity
     {

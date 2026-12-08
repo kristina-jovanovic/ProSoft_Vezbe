@@ -1,8 +1,8 @@
-﻿using Domain;
+﻿using Zajednicki.Domen;
 
 namespace SistemskeOperacije
 {
-    public class VratiSveGradove : ApstraktnaSO
+    public class VratiSveGradoveSO : ApstraktnaSO
     {
         public List<Grad> Rezultat { get; private set; }
         protected override void IzvrsiKonkretnuOperaciju()

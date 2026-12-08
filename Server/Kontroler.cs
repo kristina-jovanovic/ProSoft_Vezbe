@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
 using DbBroker;
-using Domain;
 using SistemskeOperacije;
+using Zajednicki.Domen;
 
-namespace WinFormsApp
+namespace Server
 {
-    public class Kontroler
+    internal class Kontroler
     {
         private Broker broker;
 
@@ -80,7 +80,7 @@ namespace WinFormsApp
             }
             #endregion
 
-            VratiSveOsobe so = new VratiSveOsobe();
+            VratiSveOsobeSO so = new VratiSveOsobeSO();
             so.Izvrsi();
             return so.Rezultat;
         }
@@ -119,7 +119,7 @@ namespace WinFormsApp
 
         public List<Grad> VratiSveGradove()
         {
-            VratiSveGradove so = new VratiSveGradove();
+            VratiSveGradoveSO so = new VratiSveGradoveSO();
             so.Izvrsi();
             return so.Rezultat;
         }

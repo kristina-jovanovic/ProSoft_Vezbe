@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DbBroker\DbBroker.csproj" />
+    <ProjectReference Include="..\Domain\Zajednicki.csproj" />
   </ItemGroup>
 
 </Project>

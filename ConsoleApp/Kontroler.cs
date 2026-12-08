@@ -80,7 +80,7 @@ namespace ConsoleApp
             //}
             #endregion
 
-            VratiSveOsobe so = new VratiSveOsobe();
+            VratiSveOsobeSO so = new VratiSveOsobeSO();
             so.Izvrsi();
             return so.Rezultat;
         }

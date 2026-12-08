@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Domain;
+using Zajednicki.Domen;
 
 namespace SistemskeOperacije
 {
-    public class VratiSveOsobe : ApstraktnaSO
+    public class VratiSveOsobeSO : ApstraktnaSO
     {
         public List<Osoba> Rezultat { get; private set; }
         protected override void IzvrsiKonkretnuOperaciju()

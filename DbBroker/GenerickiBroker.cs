@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Security.Principal;
 using System.Text;
-using Domain;
 using Microsoft.Data.SqlClient;
+using Zajednicki.Domen;
 
 namespace DbBroker
 {
